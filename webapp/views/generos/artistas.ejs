@@ -1,0 +1,17 @@
+<%- include("../components/header") %>
+<link rel="stylesheet" href="/css/main.css">
+<div class="container" style="max-width: 900px;">
+  <h1 style="margin-bottom: 30px; color: #1db954;">Artistas del género</h1>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <% artistas.forEach(artista => { %>
+      <div style="background: #333; padding: 10px; border-radius: 8px; width: 180px; text-align: center;">
+        <a href="/artistas/<%= artista.id %>">
+          <img src="<%= BASE_URL + artista.imagen %>" alt="<%= artista.nombre %>" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 10px;" />
+          <div><strong><%= artista.nombre %></strong></div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+  <a href="/" style="color: #1db954; display: inline-block; margin-top: 30px;">Volver al inicio</a>
+</div>
+<%- include("../components/footer") %>

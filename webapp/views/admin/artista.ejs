@@ -1,0 +1,56 @@
+<%- include("../components/header") %>
+<div class="container py-4" style="max-width: 700px;">
+  <h1 class="mb-4" style="color: #1db954;">Administrar Artistas</h1>
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Crear nuevo artista</h5>
+      <% if (typeof success !== 'undefined' && success == 1) { %>
+        <div class="alert alert-success">Artista "<%= nombre %>" creado correctamente.</div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success == 0) { %>
+        <div class="alert alert-danger">Error al crear el artista.</div>
+      <% } %>
+      <form action="/admin/artista" method="post" enctype="multipart/form-data">
+        <div class="mb-2">
+          <label class="form-label">Nombre</label>
+          <input type="text" name="nombre" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Imagen</label>
+          <input type="file" name="imagen" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-success">Crear</button>
+      </form>
+    </div>
+  </div>
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Listado de artistas</h5>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (Array.isArray(artistas)) { %>
+          <% artistas.forEach(function(artista) { %>
+            <tr>
+              <td><%= artista.nombre %></td>
+              <td>
+                <a href="/admin/artista/editar/<%= artista.id %>" class="btn btn-sm btn-warning">Editar</a>
+                <form action="/admin/artista/eliminar/<%= artista.id %>" method="post" style="display:inline;">
+                  <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que deseas eliminar este artista?')">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<%- include("../components/footer") %>

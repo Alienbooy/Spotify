@@ -1,0 +1,17 @@
+<%- include("../components/header") %>
+<div class="container py-4" style="max-width: 700px;">
+  <h1 class="mb-4" style="color: #1db954;">Editar Género</h1>
+  <div class="card mb-4">
+    <div class="card-body">
+      <form action="/admin/genero/editar/<%= genero.id %>" method="post">
+        <div class="mb-2">
+          <label class="form-label">Nombre</label>
+          <input type="text" name="nombre" class="form-control" value="<%= genero.nombre %>" required>
+        </div>
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <a href="/admin/genero" class="btn btn-secondary">Cancelar</a>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include("../components/footer") %>

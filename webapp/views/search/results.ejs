@@ -1,0 +1,60 @@
+<%- include("../components/header") %>
+<link rel="stylesheet" href="/css/main.css">
+<main>
+    <div class="container" style="max-width: 980px; margin: 40px 10px;">
+    <h1>Resultados de búsqueda para: <%= q %></h1>
+    <% if (error) { %>
+        <p style="color: red"><%= error %></p>
+    <% } %>
+        <h2>Canciones</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <% canciones.forEach(cancion => { %>
+                <div style="background: #222; border-radius: 10px; padding: 16px; width: 220px; text-align: center; box-shadow: 0 2px 8px #0003;">
+                    <div style="margin-bottom: 10px;">
+                        <% if (cancion.imagen) { %>
+                            <img src="<%= BASE_URL + cancion.imagen %>" alt="" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;" />
+                        <% } else { %>
+                            <div style="width: 80px; height: 80px; background: #444; border-radius: 8px; display: inline-block;"></div>
+                        <% } %>
+                    </div>
+                    <div style="font-weight: bold; color: #1db954; font-size: 1.1em; margin-bottom: 6px;"><%= cancion.nombre %></div>
+                    <audio src="<%= BASE_URL + cancion.archivo %>" controls style="width: 100%"></audio>
+                </div>
+            <% }) %>
+        </div>
+        <h2 style="margin-top: 32px;">Álbumes</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <% albumes.forEach(album => { %>
+                <a href="/albumes/<%= album.id %>" style="text-decoration: none; color: inherit;">
+                    <div style="background: #222; border-radius: 10px; padding: 16px; width: 180px; text-align: center; box-shadow: 0 2px 8px #0003; transition: box-shadow .2s;">
+                        <div style="margin-bottom: 10px;">
+                            <% if (album.imagen) { %>
+                                <img src="<%= BASE_URL + album.imagen %>" alt="" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;" />
+                            <% } else { %>
+                                <div style="width: 100px; height: 100px; background: #444; border-radius: 8px; display: inline-block;"></div>
+                            <% } %>
+                        </div>
+                        <div style="font-weight: bold; color: #fff; font-size: 1.1em; margin-bottom: 6px;"><%= album.nombre %></div>
+                    </div>
+                </a>
+            <% }) %>
+        </div>
+        <h2 style="margin-top: 32px;">Artistas</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <% artistas.forEach(artista => { %>
+                <a href="/artistas/<%= artista.id %>" style="text-decoration: none; color: inherit;">
+                    <div style="background: #222; border-radius: 10px; padding: 16px; width: 180px; text-align: center; box-shadow: 0 2px 8px #0003; transition: box-shadow .2s;">
+                        <div style="margin-bottom: 10px;">
+                            <% if (artista.imagen) { %>
+                                <img src="<%= BASE_URL + artista.imagen %>" alt="" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;" />
+                            <% } else { %>
+                                <div style="width: 100px; height: 100px; background: #444; border-radius: 50%; display: inline-block;"></div>
+                            <% } %>
+                        </div>
+                        <div style="font-weight: bold; color: #fff; font-size: 1.1em; margin-bottom: 6px;"><%= artista.nombre %></div>
+                    </div>
+                </a>
+            <% }) %>
+        </div>
+    </div>
+</main>

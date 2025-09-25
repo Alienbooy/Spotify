@@ -1,0 +1,88 @@
+<%- include("../components/header") %>
+<link rel="stylesheet" href="/css/main.css">
+<div class="container py-4" style="max-width: 900px;">
+  <h1 class="mb-4" style="color: #1db954;">Panel de Administración</h1>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Subir música</h5>
+          <form action="/api/canciones" method="post" enctype="multipart/form-data">
+            <div class="mb-2">
+              <label class="form-label">Nombre de la canción</label>
+              <input type="text" name="nombre" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Álbum</label>
+              <input type="number" name="albumId" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Archivo de audio (mp3)</label>
+              <input type="file" name="archivo" class="form-control" accept="audio/mp3" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Imagen de la canción</label>
+              <input type="file" name="imagen" class="form-control" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-success">Subir</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Crear artista</h5>
+          <form action="/api/artistas" method="post" enctype="multipart/form-data">
+            <div class="mb-2">
+              <label class="form-label">Nombre del artista</label>
+              <input type="text" name="nombre" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Imagen del artista</label>
+              <input type="file" name="imagen" class="form-control" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-success">Crear</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Crear género</h5>
+          <form action="/api/generos" method="post">
+            <div class="mb-2">
+              <label class="form-label">Nombre del género</label>
+              <input type="text" name="nombre" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-success">Crear</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Crear álbum</h5>
+          <form action="/api/albumes" method="post" enctype="multipart/form-data">
+            <div class="mb-2">
+              <label class="form-label">Nombre del álbum</label>
+              <input type="text" name="nombre" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">ID del artista</label>
+              <input type="number" name="artistaId" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Imagen del álbum</label>
+              <input type="file" name="imagen" class="form-control" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-success">Crear</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include("../components/footer") %>

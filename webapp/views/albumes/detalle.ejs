@@ -1,0 +1,27 @@
+<%- include("../components/header") %>
+<link rel="stylesheet" href="/css/main.css">
+<div class="container">
+  <div style="display: flex; align-items: center; gap: 30px; margin-bottom: 30px;">
+    <img src="<%= BASE_URL + album.imagen %>" width="150" style="border-radius: 10px; box-shadow: 0 2px 8px #0005;" />
+    <h1 style="margin: 0;"><%= album.nombre %></h1>
+  </div>
+  <h2 style="color: #1db954;">Canciones</h2>
+  <ul style="padding: 0;">
+    <% canciones.forEach(cancion => { %>
+      <li style="margin-bottom: 30px; list-style: none;">
+        <div style="display: flex; align-items: center; gap: 24px;">
+          <div style="display: flex; flex-direction: column; align-items: center; min-width: 100px;">
+            <img src="<%= BASE_URL + cancion.imagen %>" alt="" width="80" height="80" style="object-fit: cover; border-radius: 8px; margin-bottom: 8px;" />
+            <div style="font-size: 1em; font-weight: bold; text-align: center;"><%= cancion.nombre %></div>
+          </div>
+          <audio src="<%= BASE_URL + cancion.archivo %>" controls style="flex: 1; min-width: 200px;"></audio>
+        </div>
+        <div style="font-size: 0.9em; color: #aaa; margin-left: 104px; margin-top: 2px;">
+          <%= cancion.artista ? cancion.artista.nombre : '' %>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+  <a href="/">Volver al Inicio</a>
+</div>
+<%- include("../components/footer") %>

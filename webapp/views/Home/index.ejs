@@ -1,0 +1,42 @@
+<%- include("../components/header") %>
+
+<div class="container-xl">
+  <h1 style="margin-bottom: 20px; margin-top: 20px; font-weight: bold">Albums</h1>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <% albumes.forEach(album => { %>
+      <div style="background: #333; padding: 10px; border-radius: 8px; width: 180px; text-align: center;">
+        <a href="/albumes/<%= album.id %>">
+          <img src="<%= BASE_URL + album.imagen %>" alt="<%= album.nombre %>" style="width: 150px; height: 150px; object-fit: cover; border-radius: 6px;" />
+          <div><strong><%= album.nombre %></strong></div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<div class="container-xl">
+  <h1 style="margin-bottom: 20px; margin-top: 20px; font-weight: bold">Artistas</h1>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <% artistas.forEach(artista => { %>
+      <div style="background: #333; padding: 10px; border-radius: 8px; width: 180px; text-align: center; text-decoration: none;">
+        <a href="/artistas/<%= artista.id %>">
+          <img src="<%= BASE_URL + artista.imagen %>" alt="<%= artista.nombre %>" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;" />
+          <div><strong><%= artista.nombre %></strong></div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<div style="max-width: 980px; margin: 40px 10px;" class="container">
+  <h1 style="margin-bottom: 20px; margin-top: 20px; font-weight: bold">Géneros</h1>
+  <% if (error) { %>
+    <p style="color: red"><%= error %></p>
+  <% } %>
+  <ul>
+    <% generos.forEach(genero => { %>
+      <li><a href="/generos/<%= genero.id %>/artistas"><%= genero.nombre %></a></li>
+    <% }) %>
+  </ul>
+</div>
+
+
+<%- include("../components/footer") %>

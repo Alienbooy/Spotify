@@ -1,0 +1,75 @@
+<%- include("../components/header") %>
+<div class="container py-4" style="max-width: 700px;">
+  <h1 class="mb-4" style="color: #1db954;">Administrar Álbumes</h1>
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Crear nuevo álbum</h5>
+      <% if (typeof success !== 'undefined' && success == 1) { %>
+        <div class="alert alert-success">Álbum "<%= nombre %>" creado correctamente.</div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success == 0) { %>
+        <div class="alert alert-danger">Error al crear el álbum.</div>
+      <% } %>
+      <form action="/admin/album" method="post" enctype="multipart/form-data">
+        <div class="mb-2">
+          <label class="form-label">Nombre</label>
+          <input type="text" name="nombre" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Artista</label>
+          <select name="artistaId" class="form-control" required>
+            <option value="" disabled selected>Seleccione un artista</option>
+            <% if (Array.isArray(artistas)) { %>
+              <% artistas.forEach(function(artista) { %>
+                <option value="<%= artista.id %>"><%= artista.nombre %></option>
+              <% }); %>
+            <% } %>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Imagen</label>
+          <input type="file" name="imagen" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-success">Crear</button>
+      </form>
+    </div>
+  </div>
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Listado de álbumes</h5>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Artista</th>
+          <th>Imagen</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (Array.isArray(albumes)) { %>
+          <% albumes.forEach(function(album) { %>
+            <tr>
+              <td><%= album.nombre %></td>
+              <td><%= (album.artista && album.artista.nombre) ? album.artista.nombre : '' %></td>
+              <td>
+                <% if (album.imagenUrl) { %>
+                  <img src="<%= album.imagenUrl %>" alt="Imagen Álbum" style="width: 50px; height: 50px; object-fit: cover;">
+                <% } %>
+              </td>
+              <td>
+                <a href="/admin/album/editar/<%= album.id %>" class="btn btn-sm btn-warning">Editar</a>
+                <form action="/admin/album/eliminar/<%= album.id %>" method="post" style="display:inline;">
+                  <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que deseas eliminar este álbum?')">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<%- include("../components/footer") %>

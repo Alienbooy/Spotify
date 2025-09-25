@@ -1,0 +1,29 @@
+<%- include("../components/header") %>
+<div class="container py-4" style="max-width: 700px;">
+  <h1 class="mb-4" style="color: #1db954;">Editar Relación Artista-Género</h1>
+  <div class="card mb-4">
+    <div class="card-body">
+      <form action="/admin/artista-genero/editar/<%= relacion.id %>" method="post">
+        <div class="mb-2">
+          <label class="form-label">Artista</label>
+          <select name="artistaId" class="form-control" required>
+            <% artistas.forEach(function(artista) { %>
+              <option value="<%= Number(artista.id) %>" <%= Number(relacion.artistaId) === Number(artista.id) ? 'selected' : '' %>><%= artista.nombre %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Género</label>
+          <select name="generoId" class="form-control" required>
+            <% generos.forEach(function(genero) { %>
+              <option value="<%= Number(genero.id) %>" <%= Number(relacion.generoId) === Number(genero.id) ? 'selected' : '' %>><%= genero.nombre %></option>
+            <% }); %>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <a href="/admin/artista-genero" class="btn btn-secondary">Cancelar</a>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include("../components/footer") %>

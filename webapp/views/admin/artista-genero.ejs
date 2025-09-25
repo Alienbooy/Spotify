@@ -1,0 +1,72 @@
+<%- include("../components/header") %>
+<div class="container py-4" style="max-width: 700px;">
+  <h1 class="mb-4" style="color: #1db954;">Relacionar Artista con Género</h1>
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Nueva relación</h5>
+      <% if (typeof success !== 'undefined' && success == 1) { %>
+        <div class="alert alert-success">Relación creada correctamente.</div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success == 0) { %>
+        <div class="alert alert-danger">Error al crear la relación.</div>
+      <% } %>
+      <form action="/admin/artista-genero" method="post">
+        <div class="mb-2">
+          <label class="form-label">Artista</label>
+          <select name="artistaId" class="form-control" required>
+            <option value="" disabled selected>Seleccione un artista</option>
+            <% if (Array.isArray(artistas)) { %>
+              <% artistas.forEach(function(artista) { %>
+                <option value="<%= artista.id %>"><%= artista.nombre %></option>
+              <% }); %>
+            <% } %>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Género</label>
+          <select name="generoId" class="form-control" required>
+            <option value="" disabled selected>Seleccione un género</option>
+            <% if (Array.isArray(generos)) { %>
+              <% generos.forEach(function(genero) { %>
+                <option value="<%= genero.id %>"><%= genero.nombre %></option>
+              <% }); %>
+            <% } %>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-success">Relacionar</button>
+      </form>
+    </div>
+  </div>
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Relaciones existentes</h5>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Artista</th>
+          <th>Género</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (Array.isArray(relaciones)) { %>
+          <% relaciones.forEach(function(rel) { %>
+            <tr>
+              <td><%= rel.Artista ? rel.Artista.nombre : (rel.Artistum ? rel.Artistum.nombre : '') %></td>
+              <td><%= rel.Genero ? rel.Genero.nombre : (rel.Genero ? rel.Genero.nombre : '') %></td>
+              <td>
+                <a href="/admin/artista-genero/editar/<%= rel.id %>" class="btn btn-sm btn-warning">Editar</a>
+                <form action="/admin/artista-genero/eliminar/<%= rel.id %>" method="post" style="display:inline;">
+                  <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que deseas eliminar esta relación?')">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<%- include("../components/footer") %>

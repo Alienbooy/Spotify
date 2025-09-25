@@ -1,0 +1,88 @@
+<%- include("../components/header") %>
+<div class="container py-4" style="max-width: 700px;">
+  <h1 class="mb-4" style="color: #1db954;">Administrar Canciones</h1>
+  <!-- Aquí iría el formulario y la tabla de canciones -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Subir nueva canción</h5>
+      <% if (typeof success !== 'undefined' && success == 1) { %>
+        <div class="alert alert-success">Canción "<%= nombre %>" creada correctamente.</div>
+      <% } %>
+      <% if (typeof success !== 'undefined' && success == 0) { %>
+        <div class="alert alert-danger">Error al crear la canción.</div>
+      <% } %>
+      <form action="/admin/cancion" method="post" enctype="multipart/form-data">
+        <div class="mb-2">
+          <label class="form-label">Nombre</label>
+          <input type="text" name="nombre" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Álbum</label>
+          <select name="albumId" class="form-control" required>
+            <option value="" disabled selected>Seleccione un álbum</option>
+            <% if (Array.isArray(albumes)) { %>
+              <% albumes.forEach(function(album) { %>
+                <option value="<%= album.id %>"><%= album.nombre %></option>
+              <% }); %>
+            <% } %>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Artista</label>
+          <select name="artistaId" class="form-control" required>
+            <option value="" disabled selected>Seleccione un artista</option>
+            <% if (Array.isArray(artistas)) { %>
+              <% artistas.forEach(function(artista) { %>
+                <option value="<%= artista.id %>"><%= artista.nombre %></option>
+              <% }); %>
+            <% } %>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Archivo mp3</label>
+          <input type="file" name="archivo" class="form-control" accept="audio/mp3" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Imagen</label>
+          <input type="file" name="imagen" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-success">Subir</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Listado de canciones</h5>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Álbum</th>
+          <th>Artista</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (Array.isArray(canciones)) { %>
+          <% canciones.forEach(function(cancion) { %>
+            <tr>
+              <td><%= cancion.nombre %></td>
+              <td><%= (cancion.album && cancion.album.nombre) ? cancion.album.nombre : '' %></td>
+              <td><%= (cancion.album && cancion.album.artista && cancion.album.artista.nombre) ? cancion.album.artista.nombre : '' %></td>
+              <td>
+                <a href="/admin/cancion/editar/<%= cancion.id %>" class="btn btn-sm btn-warning">Editar</a>
+                <form action="/admin/cancion/eliminar/<%= cancion.id %>" method="post" style="display:inline;">
+                  <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que deseas eliminar esta canción?')">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<%- include("../components/footer") %>

@@ -1,0 +1,21 @@
+<%- include("../components/header") %>
+<div class="container py-4" style="max-width: 700px;">
+  <h1 class="mb-4" style="color: #1db954;">Editar Artista</h1>
+  <div class="card mb-4">
+    <div class="card-body">
+      <form action="/admin/artista/editar/<%= artista.id %>" method="post" enctype="multipart/form-data">
+        <div class="mb-2">
+          <label class="form-label">Nombre</label>
+          <input type="text" name="nombre" class="form-control" value="<%= artista.nombre %>" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Imagen (dejar vacío para no cambiar)</label>
+          <input type="file" name="imagen" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <a href="/admin/artista" class="btn btn-secondary">Cancelar</a>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include("../components/footer") %>
